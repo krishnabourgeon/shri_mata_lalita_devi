@@ -125,9 +125,14 @@ class _NormalBillingWidgetState extends State<NormalBillingWidget> {
                       // ..ayyapanpooja(value)
                       ..updateBillingFormState();
                   },
-                  items: List.generate(value.length, (index) {
-                    return value[index].name ?? '';
-                  }),
+                  // items: List.generate(value.length, (index) {
+                  //   return value[index].name ?? '';
+                  // }),
+                  items: value
+                      .where(
+                          (deity) => (deity.name ?? '').toLowerCase() != 'donation')
+                      .map((deity) => deity.name ?? '')
+                      .toList(),
                 );
               }),
       10.verticalSpace,

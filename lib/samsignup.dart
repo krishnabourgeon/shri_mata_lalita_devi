@@ -424,8 +424,8 @@ class _SamsignupState extends State<Samsignup> {
     return InputDecoration(
       filled: true,
       fillColor: Colors.white.withOpacity(0.92),
-      labelText: label,
-      labelStyle: TextStyle(
+      hintText: label,
+      hintStyle: TextStyle(
         fontSize: 13.sp,
         color: maroonSoft,
       ),

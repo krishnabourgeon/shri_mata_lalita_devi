@@ -2,14 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
-import 'package:punnyam/otpscreen.dart';
 import 'package:punnyam/providers/auth_provider.dart';
+import 'package:punnyam/verify_forgot_password_otp_screen.dart';
 import 'package:punnyam/services/network/helpers.dart';
 
-/// Lets a user who forgot their password sign back in via a one-time
-/// code instead — the backend has no separate "set a new password"
-/// endpoint, only send-otp + OTP-as-password login (the same flow
-/// [Otpscreen] already uses), so this screen reuses that.
 class ForgotPasswordScreen extends StatefulWidget {
   const ForgotPasswordScreen({super.key});
 
@@ -43,8 +39,8 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
     return InputDecoration(
       filled: true,
       fillColor: Colors.white.withValues(alpha: 0.92),
-      labelText: label,
-      labelStyle: TextStyle(
+      hintText: label,
+      hintStyle: TextStyle(
         fontSize: 13.sp,
         color: maroonSoft,
       ),
@@ -73,14 +69,15 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
     FocusScope.of(context).unfocus();
     final authProvider = context.read<AuthProvider>();
     isloading.value = true;
-    authProvider.sendotp(
+    authProvider.forgotPasswordSendOtp(
       mobile: mobile.text,
       onSuccess: () {
         isloading.value = false;
         if (!mounted) return;
         Navigator.of(context).push(
           MaterialPageRoute(
-            builder: (context) => Otpscreen(phn: mobile.text),
+            builder: (context) =>
+                VerifyForgotPasswordOtpScreen(mobile: mobile.text),
           ),
         );
       },

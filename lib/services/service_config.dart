@@ -6,6 +6,7 @@ import 'package:punnyam/models/coconut_datamodel.dart';
 import 'package:punnyam/models/counterylist_model.dart';
 import 'package:punnyam/models/dieties_response_model.dart';
 import 'package:punnyam/models/error_response_model.dart';
+import 'package:punnyam/models/forgot_password_model.dart';
 import 'package:punnyam/models/getprofile_datamodel.dart';
 import 'package:punnyam/models/login_response_model.dart';
 import 'package:punnyam/models/otp_datamodel.dart';
@@ -15,6 +16,7 @@ import 'package:punnyam/models/postal_chargemodel.dart';
 import 'package:punnyam/models/prevactivebooking_datamodel.dart';
 import 'package:punnyam/models/preview_bill_response.dart';
 import 'package:punnyam/models/quickbill_datamodel.dart';
+import 'package:punnyam/models/reset_password_model.dart';
 import 'package:punnyam/models/save_bill_body.dart';
 import 'package:punnyam/models/save_bill_response.dart';
 import 'package:punnyam/models/savequickbillresponse_datamodel.dart';
@@ -22,6 +24,7 @@ import 'package:punnyam/models/showaddresmodel.dart';
 import 'package:punnyam/models/special_star_response.dart';
 import 'package:punnyam/models/starts_response_model.dart';
 import 'package:punnyam/models/subpooja_datamodel.dart';
+import 'package:punnyam/models/verify_otp_model.dart';
 import 'package:punnyam/models/version_datamodel.dart';
 import 'package:punnyam/services/network/base_client.dart';
 import 'package:async/async.dart';
@@ -108,6 +111,66 @@ class ServiceConfig {
       return (sendotp.status ?? false)
           ? Result.value(sendotp)
           : Result.error(sendotp);
+    }
+  }
+
+
+    Future<Result> forgotPasswprdsendotp({String? mobile}) async {
+    Map<String, dynamic> body = {'mobile': mobile ?? ''};
+
+    Result res = await BaseClient.post('api/PT10/auth/forgot-password/send-otp', body: body);
+    if (res.isError) {
+      ErrorResponseModel errorResponseModel =
+          ErrorResponseModel(errorMessage: 'OOps...!, Otp failed');
+      return Result.error(errorResponseModel);
+    } else {
+      var response = res.asValue!.value;
+      debugPrint('forgot password response $response');
+      ForgotPasswordModel sendotp = ForgotPasswordModel.fromJson(response);
+      return sendotp.status
+          ? Result.value(sendotp)
+          : Result.error(sendotp);
+    }
+  }
+
+
+  Future<Result> verifyotp({String? mobile,int? otp}) async {
+    Map<String, dynamic> body = {'mobile': mobile ?? '','otp': otp ?? 0};
+
+    Result res = await BaseClient.post('api/PT10/auth/forgot-password/verify', body: body);
+    if (res.isError) {
+      ErrorResponseModel errorResponseModel =
+          ErrorResponseModel(errorMessage: 'OOps...!, Otp failed');
+      return Result.error(errorResponseModel);
+    } else {
+      var response = res.asValue!.value;
+      debugPrint('verify response $response');
+      VerifyOtpModel verifyotp = VerifyOtpModel.fromJson(response);
+      return verifyotp.status
+          ? Result.value(verifyotp)
+          : Result.error(verifyotp);
+    }
+  }
+
+
+  Future<Result> resetPassword({String? mobile,int? otp,String? password,String? passwordconfirmation}) async {
+    Map<String, dynamic> body = {'mobile': mobile ?? '',
+    'otp': otp ?? 0,
+    'password': password ?? '',
+    'password_confirmation': passwordconfirmation ?? ''};
+
+    Result res = await BaseClient.post('api/PT10/auth/forgot-password/reset', body: body);
+    if (res.isError) {
+      ErrorResponseModel errorResponseModel =
+          ErrorResponseModel(errorMessage: 'OOps...!, Otp failed');
+      return Result.error(errorResponseModel);
+    } else {
+      var response = res.asValue!.value;
+      debugPrint('reset password response $response');
+      ResetPasswordModel resetPasswordModel = ResetPasswordModel.fromJson(response);
+      return resetPasswordModel.status
+          ? Result.value(resetPasswordModel)
+          : Result.error(resetPasswordModel);
     }
   }
 

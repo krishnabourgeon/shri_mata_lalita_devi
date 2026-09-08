@@ -238,6 +238,9 @@ class _PreviewBillButtonState extends State<PreviewBillButton> {
     isLoading.value = false;
 
     Helpers.successToast("Transaction Failed");
+    widget.previewBillProvider.previewDetailsList.clear();
+    widget.previewBillProvider.poojaDetailsList.clear();
+    widget.previewBillProvider.clearPaymentValues();
     Navigator.pushAndRemoveUntil(
         widget.buildContext,
         MaterialPageRoute(builder: (context) => const Home()),
@@ -279,6 +282,9 @@ class _PreviewBillButtonState extends State<PreviewBillButton> {
     await widget.previewBillProvider.saveBill(
         paymentid: response.paymentId,
         onSuccess: () {
+          widget.previewBillProvider.previewDetailsList.clear();
+          widget.previewBillProvider.poojaDetailsList.clear();
+          widget.previewBillProvider.clearPaymentValues();
           initAll().then((value) async {
             widget.trans.clear();
           }).then((value) {

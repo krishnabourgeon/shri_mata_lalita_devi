@@ -866,6 +866,7 @@ import 'package:punnyam/providers/billing_provider.dart';
 import 'package:punnyam/services/network/app_config.dart';
 import 'package:punnyam/services/shared_preference_helper.dart';
 import 'package:punnyam/screens/billing/billing.dart';
+import 'package:punnyam/screens/donation/donation_screen.dart';
 import 'package:punnyam/samlogin.dart';
 import 'package:punnyam/common/Helper/extension.dart';
 
@@ -1355,9 +1356,9 @@ class Home extends StatelessWidget {
     return InkWell(
       borderRadius: BorderRadius.circular(20.r),
       onTap: () {
-        // TODO: wire this up to your actual Donate screen/route.
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text("Donate screen coming soon")),
+        Navigator.push(
+          context,
+          MaterialPageRoute(builder: (_) => const DonationScreen()),
         );
       },
       child: Container(

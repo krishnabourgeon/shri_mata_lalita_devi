@@ -1,5 +1,8 @@
 import 'package:flutter/cupertino.dart';
+import 'package:punnyam/models/forgot_password_model.dart';
 import 'package:punnyam/models/login_response_model.dart';
+import 'package:punnyam/models/reset_password_model.dart';
+import 'package:punnyam/models/verify_otp_model.dart';
 import 'package:punnyam/services/network/helpers.dart';
 import 'package:punnyam/services/provider_helper_class.dart';
 import 'package:punnyam/services/shared_preference_helper.dart';
@@ -107,6 +110,69 @@ class AuthProvider extends ChangeNotifier with ProviderHelperClass {
       updateLoadState(LoaderState.loaded);
     } else {
       errorToast = 'Registration failed';
+      if (onFailure != null) onFailure();
+      updateLoadState(LoaderState.loaded);
+    }
+    notifyListeners();
+  }
+
+  Future<void> forgotPasswordSendOtp(
+      {Function? onSuccess, Function? onFailure, String? mobile}) async {
+    updateLoadState(LoaderState.loading);
+    var res = await serviceConfig.forgotPasswprdsendotp(mobile: mobile);
+    if (res.isValue) {
+      ForgotPasswordModel forgotPasswordResponseModel = res.asValue!.value;
+      Helpers.successToast(forgotPasswordResponseModel.message);
+      if (onSuccess != null) onSuccess();
+      updateLoadState(LoaderState.loaded);
+    } else {
+      errorToast = 'Failed to send OTP';
+      if (onFailure != null) onFailure();
+      updateLoadState(LoaderState.loaded);
+    }
+    notifyListeners();
+  }
+
+  Future<void> verifyOtp(
+      {Function? onSuccess,
+      Function? onFailure,
+      String? mobile,
+      int? otp}) async {
+    updateLoadState(LoaderState.loading);
+    var res = await serviceConfig.verifyotp(mobile: mobile, otp: otp);
+    if (res.isValue) {
+      VerifyOtpModel verifyOtpResponseModel = res.asValue!.value;
+      Helpers.successToast(verifyOtpResponseModel.message);
+      if (onSuccess != null) onSuccess();
+      updateLoadState(LoaderState.loaded);
+    } else {
+      errorToast = 'Invalid or expired OTP';
+      if (onFailure != null) onFailure();
+      updateLoadState(LoaderState.loaded);
+    }
+    notifyListeners();
+  }
+
+  Future<void> resetPassword(
+      {Function? onSuccess,
+      Function? onFailure,
+      String? mobile,
+      int? otp,
+      String? password,
+      String? passwordconfirmation}) async {
+    updateLoadState(LoaderState.loading);
+    var res = await serviceConfig.resetPassword(
+        mobile: mobile,
+        otp: otp,
+        password: password,
+        passwordconfirmation: passwordconfirmation);
+    if (res.isValue) {
+      ResetPasswordModel resetPasswordResponseModel = res.asValue!.value;
+      Helpers.successToast(resetPasswordResponseModel.message);
+      if (onSuccess != null) onSuccess();
+      updateLoadState(LoaderState.loaded);
+    } else {
+      errorToast = 'Failed to reset password';
       if (onFailure != null) onFailure();
       updateLoadState(LoaderState.loaded);
     }

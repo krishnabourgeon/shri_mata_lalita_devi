@@ -73,7 +73,7 @@ dev_dependencies:
 flutter_launcher_icons:
   android: true
   ios: true
-  image_path: "assets/log.jpg"
+  image_path: "assets/lalita-devi-logo.png"
 
   # optionally, as transparency is not allowed on app store
   # remove_alpha_ios: true

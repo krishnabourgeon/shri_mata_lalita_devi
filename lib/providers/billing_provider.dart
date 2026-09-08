@@ -301,7 +301,7 @@ class BillingProvider extends ChangeNotifier with ProviderHelperClass {
         // counterId: int.parse(AppConfig.counterID ?? '0'),
         customerId: AppConfig.id ?? 1,
         paidAmount: double.parse(paidAmountController.text.trim()),
-        paymentMode: paymentModeId ?? 0,
+        paymentMode: 6 ?? 0,
         postalcount: int.tryParse(postalCountController.text.trim()) ?? 0,
         // transactionid: transid == null || transid == '' ? null : transid,
         poojaDetails: previewBillResponse?.data?.poojaDetails);
@@ -857,7 +857,7 @@ class BillingProvider extends ChangeNotifier with ProviderHelperClass {
   updatePaymentModeList(PaymentModeResponse? paymentModeResponse) {
     paymentModeDataList = paymentModeResponse?.data ?? [];
     paymentMode = paymentModeDataList[0].name ?? '';
-    paymentModeId = 1;
+    paymentModeId = 6;
 
     updateLoadState(LoaderState.loaded);
     notifyListeners();
@@ -1309,7 +1309,7 @@ class BillingProvider extends ChangeNotifier with ProviderHelperClass {
     specialStarName = null;
     // deityname = null;
     // poojaName = null;
-    if (isClearPaymentMode) paymentMode = 'COD';
+    if (isClearPaymentMode) paymentMode = 'UPI';
     numberOfDays = null;
     numberOfWeeks = null;
     numberOfMonths = null;

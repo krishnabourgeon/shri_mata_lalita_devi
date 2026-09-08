@@ -1,6 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <application
-        android:label="shri_mata_lalita_devi"
+        android:label="Lalita Devi Temple Naimisharanya"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

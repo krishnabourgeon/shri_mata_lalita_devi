@@ -57,29 +57,29 @@ class DailyScheduleWidget extends StatelessWidget {
           ],
         ),
         10.verticalSpace,
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            const Text(
-              "Do You Need Prasadam ?",
-              style: TextStyle(fontWeight: FontWeight.w600),
-            ),
-            Checkbox(
-              activeColor: const Color.fromRGBO(253, 95, 0, 1),
-              value: billingProvider.prasadam,
-              onChanged: (bool? val) async {
-                await billingProvider.chnageprasadm(val ?? false);
-                billingProvider.updateIsPrasadhamIncluded(val ?? false);
-                if (val == true) {
-                  billingProvider.getShowAddress();
-                }
-                billingProvider.updateBillingFormState();
-              },
-            )
-          ],
-        ),
-        if (billingProvider.prasadam)
-          AddressManagementWidget(billingProvider: billingProvider),
+        // Row(
+        //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        //   children: [
+        //     const Text(
+        //       "Do You Need Prasadam ?",
+        //       style: TextStyle(fontWeight: FontWeight.w600),
+        //     ),
+        //     Checkbox(
+        //       activeColor: const Color.fromRGBO(253, 95, 0, 1),
+        //       value: billingProvider.prasadam,
+        //       onChanged: (bool? val) async {
+        //         await billingProvider.chnageprasadm(val ?? false);
+        //         billingProvider.updateIsPrasadhamIncluded(val ?? false);
+        //         if (val == true) {
+        //           billingProvider.getShowAddress();
+        //         }
+        //         billingProvider.updateBillingFormState();
+        //       },
+        //     )
+        //   ],
+        // ),
+        // if (billingProvider.prasadam)
+        //   AddressManagementWidget(billingProvider: billingProvider),
       ],
     );
   }
