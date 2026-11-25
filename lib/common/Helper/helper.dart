@@ -37,7 +37,9 @@ class Helper {
     Fluttertoast.cancel();
     Fluttertoast.showToast(
         msg: msg,
+        // LENGTH_SHORT = 2s on Android; timeInSecForIosWeb = 2s on iOS/Web.
         toastLength: Toast.LENGTH_SHORT,
+        timeInSecForIosWeb: 2,
         backgroundColor: Colors.black,
         textColor: Colors.white,
         fontSize: 14.sp);

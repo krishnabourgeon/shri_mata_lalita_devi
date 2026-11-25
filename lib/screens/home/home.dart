@@ -212,7 +212,7 @@
 // //                       child: Row(
 // //                         children: [
 // //                           Text(
-// //                             "LALITA DEVI",
+// //                             "MAA LALITA DEVI MANDIR",
 // //                             style: TextStyle(
 // //                                 color: Colors.white,
 // //                                 fontSize: 24.sp,
@@ -335,9 +335,6 @@
 // //     }
 // //   }
 // // }
-
-
-
 
 // import 'dart:io';
 // import 'package:flutter/material.dart';
@@ -624,7 +621,7 @@
 //                             highlightColor: gold,
 //                             period: const Duration(seconds: 3),
 //                             child: Text(
-//                               "LALITA DEVI",
+//                               "MAA LALITA DEVI MANDIR",
 //                               style: TextStyle(
 //                                 color: Colors.white,
 //                                 fontSize: 24.sp,
@@ -848,9 +845,6 @@
 //   }
 // }
 
-
-
-
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -881,6 +875,10 @@ class Home extends StatelessWidget {
   static const Color goldDark = Color.fromARGB(255, 87, 61, 5);
   static const Color cream = Color.fromARGB(255, 252, 241, 228);
   static const Color pageBg = Color.fromARGB(255, 250, 246, 240);
+
+  // 🔴 Live Darshan stream URL — replace with the actual link
+  static const String liveDarshanUrl =
+      "https://live-darshan-punnyam.infranexis.com/embed/darshan/cam1?key=fDD0sebhCGa3tphXvVNWBKZbl0bpRt1l";
 
   @override
   Widget build(BuildContext context) {
@@ -926,7 +924,10 @@ class Home extends StatelessWidget {
                         width: 50.w,
                         decoration: BoxDecoration(
                           gradient: LinearGradient(
-                            colors: [gold.withOpacity(0.35), goldDeep.withOpacity(0.35)],
+                            colors: [
+                              gold.withOpacity(0.35),
+                              goldDeep.withOpacity(0.35)
+                            ],
                           ),
                           borderRadius: BorderRadius.circular(14.r),
                         ),
@@ -1107,8 +1108,7 @@ class Home extends StatelessWidget {
                               14.horizontalSpace,
                               Expanded(
                                 child: Column(
-                                  crossAxisAlignment:
-                                      CrossAxisAlignment.start,
+                                  crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
                                       "Hi, ${AppConfig.customerName ?? ''}",
@@ -1137,7 +1137,7 @@ class Home extends StatelessWidget {
                             highlightColor: gold,
                             period: const Duration(seconds: 3),
                             child: Text(
-                              "LALITA DEVI",
+                              "MAA LALITA DEVI MANDIR",
                               style: TextStyle(
                                 color: Colors.white,
                                 fontSize: 24.sp,
@@ -1146,20 +1146,20 @@ class Home extends StatelessWidget {
                               ),
                             ),
                           ),
-                          Shimmer.fromColors(
-                            baseColor: Colors.white,
-                            highlightColor: gold,
-                            period: const Duration(seconds: 3),
-                            child: Text(
-                              "TEMPLE NAIMISHARANYA",
-                              style: TextStyle(
-                                color: Colors.white,
-                                fontSize: 19.sp,
-                                fontWeight: FontWeight.bold,
-                                letterSpacing: 0.5,
-                              ),
-                            ),
-                          ),
+                          // Shimmer.fromColors(
+                          //   baseColor: Colors.white,
+                          //   highlightColor: gold,
+                          //   period: const Duration(seconds: 3),
+                          //   child: Text(
+                          //     "TEMPLE NAIMISHARANYA",
+                          //     style: TextStyle(
+                          //       color: Colors.white,
+                          //       fontSize: 19.sp,
+                          //       fontWeight: FontWeight.bold,
+                          //       letterSpacing: 0.5,
+                          //     ),
+                          //   ),
+                          // ),
                         ],
                       ),
                     ),
@@ -1186,6 +1186,8 @@ class Home extends StatelessWidget {
                     ).horizontalPadding(20.w),
                     20.verticalSpace,
                     _donateCard(context).horizontalPadding(20.w),
+                    20.verticalSpace,
+                    _liveDarshanCard(context).horizontalPadding(20.w),
                     40.verticalSpace,
                   ],
                 ),
@@ -1213,7 +1215,8 @@ class Home extends StatelessWidget {
                 height: 52.h,
                 child: ElevatedButton.icon(
                   onPressed: () => logoutdialog(context: context),
-                  icon: Icon(Icons.logout_rounded, color: Colors.white, size: 20.sp),
+                  icon: Icon(Icons.logout_rounded,
+                      color: Colors.white, size: 20.sp),
                   label: Text("Logout",
                       style: GoogleFonts.inter(
                           fontSize: 16.sp, fontWeight: FontWeight.w700)),
@@ -1286,8 +1289,7 @@ class Home extends StatelessWidget {
                 4.verticalSpace,
                 Text("Reserve a ritual",
                     style: GoogleFonts.inter(
-                        fontSize: 11.sp,
-                        color: Colors.white.withOpacity(0.7))),
+                        fontSize: 11.sp, color: Colors.white.withOpacity(0.7))),
               ],
             ),
           ],
@@ -1387,7 +1389,8 @@ class Home extends StatelessWidget {
                 color: Colors.white.withOpacity(0.16),
                 shape: BoxShape.circle,
               ),
-              child: Icon(Icons.favorite_rounded, color: Colors.white, size: 22.sp),
+              child: Icon(Icons.favorite_rounded,
+                  color: Colors.white, size: 22.sp),
             ),
             14.horizontalSpace,
             Expanded(
@@ -1413,6 +1416,96 @@ class Home extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  Widget _liveDarshanCard(BuildContext context) {
+    return InkWell(
+      borderRadius: BorderRadius.circular(20.r),
+      onTap: () => _openLiveDarshan(context),
+      child: Container(
+        width: double.infinity,
+        padding: EdgeInsets.symmetric(horizontal: 18.w, vertical: 16.h),
+        decoration: BoxDecoration(
+          gradient: const LinearGradient(
+            begin: Alignment.centerLeft,
+            end: Alignment.centerRight,
+            colors: [maroonDeep, maroon],
+          ),
+          borderRadius: BorderRadius.circular(20.r),
+          boxShadow: [
+            BoxShadow(
+              color: maroon.withOpacity(0.35),
+              blurRadius: 14,
+              offset: const Offset(0, 8),
+            ),
+          ],
+        ),
+        child: Row(
+          children: [
+            Container(
+              padding: EdgeInsets.all(10.w),
+              decoration: BoxDecoration(
+                color: Colors.white.withOpacity(0.12),
+                shape: BoxShape.circle,
+              ),
+              child: Icon(Icons.live_tv_rounded, color: gold, size: 22.sp),
+            ),
+            14.horizontalSpace,
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Text("Live Darshan",
+                          style: GoogleFonts.inter(
+                              fontSize: 16.sp,
+                              color: Colors.white,
+                              fontWeight: FontWeight.w700)),
+                      8.horizontalSpace,
+                      Container(
+                        padding: EdgeInsets.symmetric(
+                            horizontal: 6.w, vertical: 2.h),
+                        decoration: BoxDecoration(
+                          color: Colors.redAccent,
+                          borderRadius: BorderRadius.circular(6.r),
+                        ),
+                        child: Text("LIVE",
+                            style: GoogleFonts.inter(
+                                fontSize: 9.sp,
+                                color: Colors.white,
+                                fontWeight: FontWeight.w800,
+                                letterSpacing: 0.5)),
+                      ),
+                    ],
+                  ),
+                  4.verticalSpace,
+                  Text("Watch the temple darshan live",
+                      style: GoogleFonts.inter(
+                          fontSize: 11.sp,
+                          color: Colors.white.withOpacity(0.75))),
+                ],
+              ),
+            ),
+            Icon(Icons.arrow_forward_ios_rounded,
+                color: Colors.white.withOpacity(0.85), size: 16.sp),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Future<void> _openLiveDarshan(BuildContext context) async {
+    final uri = Uri.parse(liveDarshanUrl);
+    final launched = await launchUrl(uri, mode: LaunchMode.externalApplication);
+    if (!launched && context.mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text("Unable to open Live Darshan"),
+          duration: Duration(seconds: 2),
+        ),
+      );
+    }
   }
 
   Future<void> logoutdialog({required BuildContext context}) async {

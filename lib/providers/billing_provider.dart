@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:punnyam/models/activebooking_datamodel.dart';
@@ -224,6 +226,7 @@ class BillingProvider extends ChangeNotifier with ProviderHelperClass {
       customerId: AppConfig.id ?? 0,
       poojaDetails: poojaDetailsList,
     );
+    debugPrint('preview body: ${jsonEncode(previewBillBody.toJson())}');
     try {
       var res = await serviceConfig.getPreviewBill(previewBillBody);
       if (res.isValue) {

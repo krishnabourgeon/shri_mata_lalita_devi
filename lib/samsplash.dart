@@ -138,7 +138,7 @@ class _SamsplashscreenState extends State<Samsplashscreen> {
                 highlightColor: const Color.fromARGB(255, 245, 205, 118),
                 period: const Duration(seconds: 3),
                 child: Text(
-                  "LALITA DEVI",
+                  "MAA LALITA DEVI MANDIR",
                   style: GoogleFonts.inter(
                     color: Colors.white,
                     fontSize: 26.sp,
@@ -149,15 +149,15 @@ class _SamsplashscreenState extends State<Samsplashscreen> {
                 ),
               ),
               SizedBox(height: 4.h),
-              Text(
-                "TEMPLE NAIMISHARANYA",
-                style: GoogleFonts.inter(
-                  color: Colors.white.withValues(alpha: 0.85),
-                  fontSize: 15.sp,
-                  fontWeight: FontWeight.w600,
-                  letterSpacing: 0.5,
-                ),
-              ),
+              // Text(
+              //   "TEMPLE NAIMISHARANYA",
+              //   style: GoogleFonts.inter(
+              //     color: Colors.white.withValues(alpha: 0.85),
+              //     fontSize: 15.sp,
+              //     fontWeight: FontWeight.w600,
+              //     letterSpacing: 0.5,
+              //   ),
+              // ),
               const Spacer(flex: 3),
               SizedBox(
                 width: 22.w,

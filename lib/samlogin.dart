@@ -75,7 +75,7 @@
 //                   mainAxisAlignment: MainAxisAlignment.center,
 //                   children: [
 //                     Text(
-//                       "LALITA DEVI",
+//                       "MAA LALITA DEVI MANDIR",
 //                       style: TextStyle(
 //                           color: Colors.white,
 //                           fontSize: 22.sp,
@@ -446,7 +446,7 @@ class _SamloginscreenState extends State<Samloginscreen> {
                   highlightColor: gold,
                   period: const Duration(seconds: 3),
                   child: Text(
-                    "LALITA DEVI",
+                    "MAA LALITA DEVI MANDIR",
                     style: TextStyle(
                       color: Colors.white,
                       fontSize: 21.sp,
@@ -455,20 +455,20 @@ class _SamloginscreenState extends State<Samloginscreen> {
                     ),
                   ),
                 ),
-                Shimmer.fromColors(
-                  baseColor: Colors.white,
-                  highlightColor: gold,
-                  period: const Duration(seconds: 3),
-                  child: Text(
-                    "TEMPLE NAIMISHARANYA",
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 18.sp,
-                      fontWeight: FontWeight.bold,
-                      letterSpacing: 0.5,
-                    ),
-                  ),
-                ),
+                // Shimmer.fromColors(
+                //   baseColor: Colors.white,
+                //   highlightColor: gold,
+                //   period: const Duration(seconds: 3),
+                //   child: Text(
+                //     "TEMPLE NAIMISHARANYA",
+                //     style: TextStyle(
+                //       color: Colors.white,
+                //       fontSize: 18.sp,
+                //       fontWeight: FontWeight.bold,
+                //       letterSpacing: 0.5,
+                //     ),
+                //   ),
+                // ),
 
                 // Scrollable form card — only this part moves for the keyboard.
                 Expanded(

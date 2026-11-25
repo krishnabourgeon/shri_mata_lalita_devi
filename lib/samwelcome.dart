@@ -88,7 +88,7 @@
 //                     period: const Duration(
 //                         seconds: 3), // Duration of shimmer animation
 //                     child: Text(
-//                       "LALITA DEVI",
+//                       "MAA LALITA DEVI MANDIR",
 //                       style: TextStyle(
 //                           color: Colors.white,
 //                           fontSize: 22.sp,
@@ -194,9 +194,6 @@
 //         ));
 //   }
 // }
-
-
-
 
 import 'dart:ui';
 
@@ -367,7 +364,7 @@ class _SamwelcomescreenState extends State<Samwelcomescreen> {
                           highlightColor: gold,
                           period: const Duration(seconds: 3),
                           child: Text(
-                            "LALITA DEVI",
+                            "MAA LALITA DEVI MANDIR",
                             textAlign: TextAlign.center,
                             style: TextStyle(
                               color: Colors.white,
@@ -377,21 +374,21 @@ class _SamwelcomescreenState extends State<Samwelcomescreen> {
                             ),
                           ),
                         ),
-                        Shimmer.fromColors(
-                          baseColor: Colors.white,
-                          highlightColor: gold,
-                          period: const Duration(seconds: 3),
-                          child: Text(
-                            "TEMPLE NAIMISHARANYA",
-                            textAlign: TextAlign.center,
-                            style: TextStyle(
-                              color: Colors.white,
-                              fontSize: 20.sp,
-                              fontWeight: FontWeight.bold,
-                              letterSpacing: 0.5,
-                            ),
-                          ),
-                        ),
+                        // Shimmer.fromColors(
+                        //   baseColor: Colors.white,
+                        //   highlightColor: gold,
+                        //   period: const Duration(seconds: 3),
+                        //   child: Text(
+                        //     "TEMPLE NAIMISHARANYA",
+                        //     textAlign: TextAlign.center,
+                        //     style: TextStyle(
+                        //       color: Colors.white,
+                        //       fontSize: 20.sp,
+                        //       fontWeight: FontWeight.bold,
+                        //       letterSpacing: 0.5,
+                        //     ),
+                        //   ),
+                        // ),
                         28.verticalSpace,
 
                         // ---- Sign in button ----
@@ -403,8 +400,7 @@ class _SamwelcomescreenState extends State<Samwelcomescreen> {
                               Navigator.pushAndRemoveUntil(
                                 context,
                                 MaterialPageRoute(
-                                  builder: (context) =>
-                                      const Samloginscreen(),
+                                  builder: (context) => const Samloginscreen(),
                                 ),
                                 (route) => false,
                               );

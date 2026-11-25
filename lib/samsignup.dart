@@ -72,7 +72,7 @@
 //                 mainAxisAlignment: MainAxisAlignment.center,
 //                 children: [
 //                   Text(
-//                     "LALITA DEVI",
+//                     "MAA LALITA DEVI MANDIR",
 //                     style: TextStyle(
 //                         color: Colors.white,
 //                         fontSize: 22.sp,
@@ -381,9 +381,6 @@
 //   }
 // }
 
-
-
-
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -507,7 +504,7 @@ class _SamsignupState extends State<Samsignup> {
                 highlightColor: gold,
                 period: const Duration(seconds: 3),
                 child: Text(
-                  "LALITA DEVI",
+                  "MAA LALITA DEVI MANDIR",
                   style: TextStyle(
                     color: Colors.white,
                     fontSize: 20.sp,
@@ -516,20 +513,20 @@ class _SamsignupState extends State<Samsignup> {
                   ),
                 ),
               ),
-              Shimmer.fromColors(
-                baseColor: Colors.white,
-                highlightColor: gold,
-                period: const Duration(seconds: 3),
-                child: Text(
-                  "TEMPLE NAIMISHARANYA",
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 17.sp,
-                    fontWeight: FontWeight.bold,
-                    letterSpacing: 0.5,
-                  ),
-                ),
-              ),
+              // Shimmer.fromColors(
+              //   baseColor: Colors.white,
+              //   highlightColor: gold,
+              //   period: const Duration(seconds: 3),
+              //   child: Text(
+              //     "TEMPLE NAIMISHARANYA",
+              //     style: TextStyle(
+              //       color: Colors.white,
+              //       fontSize: 17.sp,
+              //       fontWeight: FontWeight.bold,
+              //       letterSpacing: 0.5,
+              //     ),
+              //   ),
+              // ),
 
               // Scrollable form card — only this part moves for the keyboard.
               Expanded(
@@ -700,12 +697,10 @@ class _SamsignupState extends State<Samsignup> {
                                         goldDeep,
                                         goldDark,
                                       ]),
-                                      borderRadius:
-                                          BorderRadius.circular(30.r),
+                                      borderRadius: BorderRadius.circular(30.r),
                                       boxShadow: [
                                         BoxShadow(
-                                          color:
-                                              Colors.black.withOpacity(0.25),
+                                          color: Colors.black.withOpacity(0.25),
                                           blurRadius: 8,
                                           offset: const Offset(0, 4),
                                         ),
